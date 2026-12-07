@@ -1,0 +1,12 @@
+@page "/rangeslider"
+@rendermode InteractiveAuto
+
+@using Syncfusion.Blazor.Inputs
+
+<SfSlider @bind-Value="@value" ShowButtons="true" >
+    <SliderTooltip IsVisible="true" ShowOn="TooltipShowOn.Always" Placement="TooltipPlacement.After"></SliderTooltip>
+</SfSlider>
+
+@code {
+    int value = 30;
+}

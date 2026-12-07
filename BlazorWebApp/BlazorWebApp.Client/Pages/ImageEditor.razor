@@ -1,0 +1,36 @@
+
+@page "/imageeditor"
+@rendermode InteractiveAuto
+@using Syncfusion.Blazor.ImageEditor
+@using Syncfusion.Blazor.Navigations
+
+<SfImageEditor @ref="ImageEdit" Toolbar="customToolbarItem" Height="400">
+    <ImageEditorEvents Created="OpenAsync" ToolbarItemClicked="ToolbarItemClicked"></ImageEditorEvents>
+</SfImageEditor>
+
+@code {
+    SfImageEditor ImageEdit;
+    private List<ImageEditorToolbarItemModel> customToolbarItem = new List<ImageEditorToolbarItemModel>()
+    {
+        new ImageEditorToolbarItemModel { Name = "Open" },
+        new ImageEditorToolbarItemModel { Name = "Undo" },
+        new ImageEditorToolbarItemModel { Name = "Redo" },
+        new ImageEditorToolbarItemModel { Name = "Zoom" },
+        new ImageEditorToolbarItemModel { Name = "Annotation" },
+        new ImageEditorToolbarItemModel { Name = "Save" },
+        new ImageEditorToolbarItemModel { Text = "Rotate", TooltipText = "Rotate", Align = ItemAlign.Center }
+    };
+
+    private async void OpenAsync()
+    {
+        await ImageEdit.OpenAsync("https://ej2.syncfusion.com/react/demos/src/image-editor/images/bridge.png");
+    }
+
+    private async void ToolbarItemClicked(Syncfusion.Blazor.Navigations.ClickEventArgs args)
+    {
+        if (args.Item.Text == "Rotate")
+        {
+            await ImageEdit.RotateAsync(90);
+        }
+    }
+}

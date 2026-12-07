@@ -1,0 +1,42 @@
+@page "/mention"
+@rendermode InteractiveAuto
+@using Syncfusion.Blazor.DropDowns
+
+<div id="commentsMention" contenteditable="true" placeholder="Type @@ and tag country"></div>
+
+<SfMention TItem="Country" DataSource="@Countries" Target="#commentsMention">
+    <ChildContent>
+        <MentionFieldSettings Text="Name"></MentionFieldSettings>
+    </ChildContent>
+</SfMention>
+
+<style>
+
+    #commentsMention {
+        min-height: 100px;
+        border: 1px solid #D7D7D7;
+        width: 600px;
+        font-size: 14px;
+        padding: 8px;
+        border-radius: 4px;
+    }
+
+    div#commentsMention[placeholder]:empty:before {
+        content: attr(placeholder);
+        color: #555;
+    }
+
+</style>
+
+@code {
+
+    public class Country {
+        public string Name { get; set; } = string.Empty;
+    }
+
+    List<Country> Countries = new()
+    {
+
+    };
+
+}

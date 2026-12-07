@@ -1,0 +1,33 @@
+﻿@page "/"
+
+@rendermode InteractiveAuto
+
+<SfGrid DataSource="@Orders" />
+
+@code {
+
+    public List<Order> Orders { get; set; }
+
+    protected override void OnInitialized()
+    {
+        var customers = new string[] { "James Hopper", "Michael Smith", "Sarah Johnson", "Robert Davis", "Emily Wilson" };
+        var cities = new string[] { "New York", "Los Angeles", "Chicago", "Houston", "Phoenix" };
+        var rng = new Random();
+        Orders = Enumerable.Range(1, 10).Select(x => new Order()
+        {
+            OrderID = 1000 + x,
+            CustomerName = customers[rng.Next(customers.Length)],
+            ShipCity = cities[rng.Next(cities.Length)],
+            Freight = Math.Round(10.5 + (x * 7.3), 2),
+            OrderDate = DateTime.Now.AddDays(-x),
+        }).ToList();
+    }
+
+    public class Order {
+        public int? OrderID { get; set; }
+        public string CustomerName { get; set; }
+        public string ShipCity { get; set; }
+        public DateTime? OrderDate { get; set; }
+        public double? Freight { get; set; }
+    }
+}
